@@ -1,0 +1,194 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background-image:url("images/bg1.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    font-family:Georgia, serif;
+}
+
+/* MAIN CONTAINER */
+
+.game-container{
+
+    width:100%;
+    height:100vh;
+
+    position:relative;
+}
+
+/* FRAME STYLE */
+
+.frame{
+
+    background-image:url("images/frame.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* LIVES BOX */
+
+.lives-box{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    width:260px;
+    height:140px;
+
+    flex-direction:column;
+
+    color:gold;
+}
+
+.lives-box h2{
+
+    margin-bottom:10px;
+    font-size:36px;
+}
+
+.hearts{
+
+    font-size:45px;
+    display:flex;
+    gap:15px;
+}
+
+/* TIMER */
+
+.timer-box{
+
+    position:absolute;
+
+    top:20px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:260px;
+    height:120px;
+
+    color:orange;
+
+    font-size:45px;
+
+    gap:15px;
+}
+
+/* WORD AREA */
+
+.word-section{
+
+    position:absolute;
+
+    bottom:60px;
+
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* WORD BOXES */
+
+#word-boxes{
+
+    display:flex;
+    gap:8px;
+
+    margin-bottom:30px;
+}
+
+.letter-box{
+
+    width:70px;
+    height:70px;
+
+    background-image:url("images/frame.png");
+    background-size:100% 100%;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:40px;
+}
+
+/* LETTER BUTTONS */
+
+#letter-buttons{
+
+    display:flex;
+    gap:10px;
+
+    margin-bottom:25px;
+}
+
+.letter-btn{
+
+    width:80px;
+    height:90px;
+
+    background-image:url("images/frame.png");
+    background-size:100% 100%;
+
+    background-color:transparent;
+    border:none;
+
+    color:#d7b37a;
+
+    font-size:42px;
+
+    cursor:pointer;
+}
+
+.letter-btn:hover{
+
+    transform:scale(1.05);
+}
+
+/* SUBMIT BUTTON */
+
+#submit-btn{
+
+    width:220px;
+    height:90px;
+
+    background-image:url("images/frame.png");
+    background-size:100% 100%;
+
+    background-color:transparent;
+    border:none;
+
+    color:#d7b37a;
+
+    font-size:32px;
+
+    cursor:pointer;
+}
+
+#submit-btn:hover{
+
+    transform:scale(1.05);
+}

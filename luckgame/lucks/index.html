@@ -1,0 +1,90 @@
+<!-- =========================
+index.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Test Your Luck</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="game">
+
+  <!-- BACKGROUND -->
+  <img src="background.jpeg" class="background">
+
+  <!-- TITLE -->
+  <img src="uiiwant.png" class="title">
+
+  <!-- LIVES -->
+  <div class="lives-box">
+
+    <img src="lives.png" class="lives-ui">
+
+    <div class="hearts">
+
+      <span class="heart" id="heart1">♡</span>
+      <span class="heart" id="heart2">♡</span>
+      <span class="heart" id="heart3">♡</span>
+
+    </div>
+
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-box">
+
+    <img src="timer.png" class="timer-ui">
+
+    <div class="timer-text" id="timerText">
+      30
+    </div>
+
+  </div>
+
+  <!-- CHESTS -->
+  <div class="chests">
+
+    <img src="chest.png"
+         class="chest"
+         id="chest1"
+         onclick="selectChest(1)">
+
+    <img src="chest.png"
+         class="chest"
+         id="chest2"
+         onclick="selectChest(2)">
+
+    <img src="chest.png"
+         class="chest"
+         id="chest3"
+         onclick="selectChest(3)">
+
+  </div>
+
+  <!-- RESULT -->
+  <div class="result" id="result"></div>
+
+  <!-- SUBMIT -->
+  <button class="submit-btn"
+          onclick="submitChoice()">
+
+    <img src="submit.png" class="submit-image">
+
+  </button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Fire Sudoku</title>
+
+<link rel="stylesheet"
+href="sudoku.css">
+
+</head>
+
+<body>
+
+<div class="game-container">
+
+
+    <!-- LIVES -->
+    <!-- FIX: Added id="heart1/2/3" so JS can target each heart individually -->
+
+    <div class="lives-box">
+
+        <span id="heart3">❤️</span>
+        <span id="heart2">❤️</span>
+        <span id="heart1">❤️</span>
+
+    </div>
+
+
+    <!-- TIMER -->
+
+    <div class="timer-box">
+
+        ⌛ <span id="timer">00:00</span>
+
+    </div>
+
+
+    <!-- BOARD -->
+
+    <div id="board"></div>
+
+
+    <!-- NUMBER PAD -->
+    <!-- FIX: Added onclick="selectNumber(n)" to every button -->
+
+    <div class="number-pad">
+
+        <button class="num-btn" onclick="selectNumber(1)">1</button>
+        <button class="num-btn" onclick="selectNumber(2)">2</button>
+        <button class="num-btn" onclick="selectNumber(3)">3</button>
+
+        <button class="num-btn" onclick="selectNumber(4)">4</button>
+        <button class="num-btn" onclick="selectNumber(5)">5</button>
+        <button class="num-btn" onclick="selectNumber(6)">6</button>
+
+        <button class="num-btn" onclick="selectNumber(7)">7</button>
+        <button class="num-btn" onclick="selectNumber(8)">8</button>
+        <button class="num-btn" onclick="selectNumber(9)">9</button>
+
+    </div>
+
+
+    <!-- SUBMIT -->
+    <!-- FIX: Added onclick="checkBoard()" -->
+
+    <button id="submit-btn" onclick="checkBoard()">
+
+        SUBMIT
+
+    </button>
+
+</div>
+
+<script src="sudoku.js"></script>
+
+</body>
+</html>

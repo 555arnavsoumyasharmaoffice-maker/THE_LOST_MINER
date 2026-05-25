@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lava Memory Match</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay">
+
+    <div id="hud">
+        <div id="livesBox">❤️❤️❤️</div>
+
+        <div id="title">MEMORY MATCH</div>
+
+        <div id="timerBox">⏱ 00:00</div>
+
+        <button id="restartBtn" onclick="restartGame()">Restart</button>
+    </div>
+
+    <div id="board"></div>
+
+    <div id="gameOverPopup" class="hidden">
+        <h1>GAME OVER</h1>
+        <p>You lost all lives</p>
+        <button onclick="restartGame()">Play Again</button>
+    </div>
+
+    <div id="winPopup" class="hidden">
+        <h1>YOU WON!</h1>
+        <p id="finalTime"></p>
+        <button onclick="restartGame()">Play Again</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

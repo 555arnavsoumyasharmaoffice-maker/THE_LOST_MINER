@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Lost Miner</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(120,70,20,0.18),
+    transparent 35%),
+
+    linear-gradient(
+    to bottom,
+    #c9b2a2,
+    #050302);
+
+    font-family:'Marcellus', serif;
+}
+
+/* =========================
+   DUST EFFECT
+========================= */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background-image:
+    radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+
+    background-size:5px 5px;
+
+    opacity:0.12;
+
+    pointer-events:none;
+}
+
+/* =========================
+   GLOW
+========================= */
+
+.glow{
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    background:
+    radial-gradient(
+    rgba(255,170,70,0.08),
+    transparent 70%);
+
+    animation:pulse 6s infinite;
+
+    z-index:-1;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+        opacity:0.4;
+    }
+
+    50%{
+        transform:scale(1.08);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:0.4;
+    }
+}
+
+/* =========================
+   BOOK
+========================= */
+
+.book{
+
+    width:1180px;
+    height:660px;
+
+    position:relative;
+
+    perspective:5000px;
+
+    filter:
+    drop-shadow(0 0 30px rgba(183,180,180,0.18));
+}
+
+.book-body{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    position:relative;
+}
+
+/* OUTER BOOK */
+
+.book-body::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-18px;
+
+    background:
+    linear-gradient(
+    145deg,
+    #1f0f06,
+    #080402);
+
+    border-radius:28px;
+
+    z-index:-5;
+
+    box-shadow:
+    0 0 45px rgba(0,0,0,0.8),
+    inset 0 0 20px rgba(255,255,255,0.03);
+}
+
+/* SPINE */
+
+.book-body::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:-2%;
+
+    transform:translateX(-50%);
+
+    width:58px;
+    height:102%;
+
+    z-index:50;
+
+    background:
+
+    linear-gradient(
+    to right,
+
+    #1a0c05 0%,
+    #3b1d0d 18%,
+    #120803 35%,
+    #000 50%,
+    #120803 65%,
+    #3b1d0d 82%,
+    #1a0c05 100%);
+
+    border-radius:32px;
+
+    box-shadow:
+
+    inset 0 0 10px rgba(255,255,255,0.03),
+
+    inset 0 0 35px rgba(0,0,0,0.75),
+
+    0 0 10px rgba(0,0,0,0.45);
+}
+
+/* =========================
+   COVER
+========================= */
+
+.cover{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    #2b1307,
+    #140803,
+    #050201);
+
+    border-radius:28px;
+
+    z-index:200;
+
+    transform-origin:left;
+
+    transition:2s ease;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.03),
+    inset 0 0 120px rgba(0,0,0,0.9);
+}
+
+.cover::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:25px;
+
+    border:2px solid rgba(255,180,100,0.10);
+
+    border-radius:18px;
+}
+
+.cover::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 20% 20%,
+    rgba(255,180,100,0.08),
+    transparent 25%),
+
+    radial-gradient(circle at 80% 80%,
+    rgba(255,180,100,0.06),
+    transparent 25%);
+}
+
+/* COVER TEXT */
+
+.cover-content{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    text-align:center;
+
+    color:#b11313;
+
+    z-index:10;
+}
+
+.cover-content h1{
+
+    font-family:'Cinzel', serif;
+
+    font-size:82px;
+
+    letter-spacing:4px;
+
+    line-height:1.1;
+
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 15px rgba(255,0,0,0.2);
+}
+
+.cover-content p{
+
+    font-size:24px;
+
+    letter-spacing:4px;
+
+    color:#b11313;
+}
+
+/* OPEN EFFECT */
+
+.book.open .cover{
+
+    transform:
+    rotateY(-165deg);
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+
+    width:50%;
+    height:100%;
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:45px 50px;
+
+    background:
+
+    radial-gradient(circle at top left,
+    rgba(255,255,255,0.14),
+    transparent 35%),
+
+    linear-gradient(
+    to bottom,
+    #b87b19,
+    #b97119,
+    #bf7321);
+
+    box-shadow:
+
+    inset 0 0 90px rgba(0,0,0,0.28),
+
+    inset 0 0 20px rgba(255,255,255,0.04),
+
+    0 0 10px rgba(0,0,0,0.25);
+}
+
+/* PAPER TEXTURE */
+
+.page::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 5% 5%,
+    rgba(0,0,0,0.38),
+    transparent 20%),
+
+    radial-gradient(circle at 95% 10%,
+    rgba(0,0,0,0.35),
+    transparent 24%),
+
+    radial-gradient(circle at 10% 90%,
+    rgba(0,0,0,0.32),
+    transparent 24%),
+
+    radial-gradient(circle at 90% 90%,
+    rgba(0,0,0,0.32),
+    transparent 24%),
+
+    repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.015),
+    rgba(255,255,255,0.015) 2px,
+    transparent 2px,
+    transparent 6px);
+
+    mix-blend-mode:multiply;
+
+    pointer-events:none;
+}
+
+/* =========================
+   PAGE EFFECTS
+========================= */
+
+.burn{
+
+    position:absolute;
+
+    inset:0;
+
+    border:16px solid rgba(35,12,3,0.28);
+
+    filter:blur(5px);
+
+    pointer-events:none;
+}
+
+.frame{
+
+    position:absolute;
+
+    inset:32px;
+
+    border:2px solid rgba(60,25,8,0.10);
+
+    pointer-events:none;
+}
+
+.left{
+
+    border-top-left-radius:10px;
+    border-bottom-left-radius:10px;
+
+    transform:
+    rotateY(2deg);
+}
+
+.right{
+
+    border-top-right-radius:10px;
+    border-bottom-right-radius:10px;
+
+    transform:
+    rotateY(-2deg);
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    padding-top:38px;
+    padding-bottom:25px;
+
+    overflow-y:auto;
+}
+
+.left::after,
+.right::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    width:12px;
+    height:100%;
+
+    background:
+    linear-gradient(
+    to right,
+    rgba(255,255,255,0.10),
+    rgba(0,0,0,0.18));
+
+    opacity:0.35;
+}
+
+.left::after{
+    right:0;
+}
+
+.right::after{
+    left:0;
+}
+
+/* INNER SHADOWS */
+
+.inner-shadow-left{
+
+    position:absolute;
+
+    top:0;
+    right:-28px;
+
+    width:60px;
+    height:100%;
+
+    background:
+    radial-gradient(
+    ellipse at left,
+    rgba(0,0,0,0.20),
+    transparent 75%);
+
+    z-index:15;
+}
+
+.inner-shadow-right{
+
+    position:absolute;
+
+    top:0;
+    left:-28px;
+
+    width:60px;
+    height:100%;
+
+    background:
+    radial-gradient(
+    ellipse at right,
+    rgba(0,0,0,0.20),
+    transparent 75%);
+
+    z-index:15;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.page h1{
+
+    font-family:'Cinzel', serif;
+
+    font-size:48px;
+
+    color:#780606;
+
+    line-height:1.2;
+
+    margin-bottom:18px;
+}
+
+.page h2{
+
+    font-family:'Cinzel', serif;
+
+    font-size:40px;
+
+    margin-bottom:14px;
+
+    color:#780606;
+}
+
+.page p{
+
+    font-size:16px;
+
+    line-height:1.7;
+
+    color:#780606;
+}
+
+/* =========================
+   LEVEL BOX
+========================= */
+
+.level{
+
+    margin-bottom:14px;
+
+    padding:14px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    border-left:4px solid #5a2d13;
+
+    border-radius:8px;
+
+    box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.03);
+}
+
+.level strong{
+
+    display:block;
+
+    font-family:'Cinzel', serif;
+
+    font-size:20px;
+
+    margin-bottom:6px;
+
+    color:#780606;
+}
+
+.level span{
+
+    color:#780606;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+/* =========================
+   START BUTTON
+========================= */
+
+.start-btn{
+
+    margin-top:10px;
+
+    padding:10px 24px;
+
+    border:none;
+
+    background:#780606;
+
+    color:#f3c77d;
+
+    font-size:15px;
+
+    letter-spacing:3px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-family:'Cinzel', serif;
+
+    transition:0.3s;
+}
+
+.start-btn:hover{
+
+    transform:scale(1.05);
+
+    background:#5e0404;
+}
+
+/* =========================
+   CLICK TEXT
+========================= */
+
+.click-text{
+
+    position:absolute;
+
+    bottom:-55px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#d7b28d;
+
+    letter-spacing:4px;
+
+    font-size:14px;
+
+    animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+
+    0%{
+        opacity:0.2;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.2;
+    }
+}
+
+/* =========================================
+   FULLSCREEN LOADER
+========================================= */
+
+#loader-wrapper{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    background:black;
+
+    z-index:999999;
+
+    display:none;
+
+    justify-content:flex-end;
+    align-items:center;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    padding-bottom:80px;
+}
+
+/* VIDEO */
+
+#bg-video {
+
+    position: absolute;
+
+    top: 50%; 
+    left: 50%;
+
+    width: 100vw; 
+    height: 100vh; 
+
+    z-index: 1;
+
+    transform:
+    translate(-50%, -50%)
+    scale(1.15); 
+
+    object-fit: cover;
+
+    opacity: 0.45;
+}
+
+/* =========================================
+   EPIC LOADER
+========================================= */
+
+.loading-text {
+
+    position:relative;
+
+    z-index:5;
+
+    font-family:'Cinzel', serif;
+
+    font-size:1.2rem;
+
+    font-weight:800;
+
+    letter-spacing:12px;
+
+    margin-bottom:25px; 
+
+    color:#ffffff; 
+
+    text-transform:uppercase;
+
+    text-shadow:
+    0 0 10px #ff5722,
+    0 0 25px #ff9800;
+}
+
+.loading-bar-bg {
+
+    width:60%; 
+
+    height:18px; 
+
+    background:
+    linear-gradient(
+    to bottom,
+    #1a1a1a,
+    #050505);
+
+    border:2px solid #5a4629; 
+
+    border-radius:20px; 
+
+    position:relative;
+
+    z-index:5;
+
+    box-shadow:
+    0 10px 20px rgba(0,0,0,0.9),
+
+    inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.loading-bar-bg::before {
+
+    content:'';
+
+    position:absolute;
+
+    top:50%;
+    left:-25px; 
+
+    transform:translateY(-50%);
+
+    width:45px;
+    height:45px;
+
+    background:
+    radial-gradient(circle,
+    #222 30%,
+    #111 100%);
+
+    border:5px dashed #8b6b3d; 
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 15px rgba(0,0,0,0.9),
+
+    inset 0 0 10px rgba(0,0,0,0.8);
+
+    animation:
+    spinGear 4s linear infinite; 
+
+    z-index:2;
+}
+
+.loading-bar-bg::after {
+
+    content:'';
+
+    position:absolute;
+
+    top:50%;
+    right:-25px;
+
+    transform:translateY(-50%);
+
+    width:45px;
+    height:45px;
+
+    background:
+    radial-gradient(circle,
+    #222 30%,
+    #111 100%);
+
+    border:5px dashed #8b6b3d;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 15px rgba(0,0,0,0.9),
+
+    inset 0 0 10px rgba(0,0,0,0.8);
+
+    animation:
+    spinGear 4s linear infinite reverse; 
+
+    z-index:2;
+}
+
+.loading-bar-fill {
+
+    height:100%; 
+
+    width:0%;
+
+    background:
+    linear-gradient(
+    90deg,
+    #ff5722 0%,
+    #ff9800 50%,
+    #ffeb3b 100%); 
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 15px #ff9800,
+    0 0 35px #ffeb3b;
+
+    transition:width 0.08s linear;
+
+    position:relative;
+
+    z-index:1;
+}
+
+.loading-bar-fill::after {
+
+    content:'';
+
+    position:absolute;
+
+    top:35%;
+    left:0;
+
+    height:30%;
+    width:100%;
+
+    background:
+    rgba(255,255,255,0.5);
+
+    border-radius:10px;
+}
+
+@keyframes spinGear {
+
+    0% {
+
+        transform:
+        translateY(-50%)
+        rotate(0deg);
+
+    }
+
+    100% {
+
+        transform:
+        translateY(-50%)
+        rotate(360deg);
+
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="book" id="book">
+
+    <!-- COVER -->
+
+    <div class="cover" id="cover">
+
+        <div class="cover-content">
+
+            <h1>
+                THE <br>
+                LOST<br>
+                MINER
+            </h1>
+
+            <p>Enter if you dare...</p>
+
+        </div>
+
+    </div>
+
+    <!-- BOOK BODY -->
+
+    <div class="book-body">
+
+        <!-- LEFT PAGE -->
+
+        <div class="page left">
+
+            <div class="burn"></div>
+
+            <div class="frame"></div>
+
+            <div class="inner-shadow-left"></div>
+
+            <h1>
+                THE LOST MINER
+            </h1>
+
+            <p>
+
+                Welcome to the cursed depths.
+
+                <br><br>
+
+                Your mission is to survive and conquer
+                3 deadly realms:
+
+                <br><br>
+
+                <b>1. Dungeon</b><br>
+                Solve Tic Tac Toe and Jumbled Words.
+
+                <br><br>
+
+                <b>2. Deadly Rainforest</b><br>
+                Survive nature’s hidden dangers such as
+                Archery and Riddles.
+
+                <br><br>
+
+                <b>3. Volcano</b><br>
+                Face fire, collapsing paths,
+                and final destruction.
+
+            </p>
+
+        </div>
+
+        <!-- RIGHT PAGE -->
+
+        <div class="page right">
+
+            <div class="burn"></div>
+
+            <div class="frame"></div>
+
+            <div class="inner-shadow-right"></div>
+
+            <h2>RULES</h2>
+
+            <div class="level">
+
+                <strong>LIVES: 3</strong>
+
+                <span>
+
+                    Lose a life if:<br><br>
+
+                    • You fail a challenge<br>
+                    • You trigger traps
+
+                </span>
+
+            </div>
+
+            <div class="level">
+
+                <strong>LEVELS</strong>
+
+                <span>
+
+                    Each realm has 2 challenges.<br><br>
+
+                    Complete both to unlock
+                    the next realm.
+
+                </span>
+
+            </div>
+
+            <div class="level">
+
+                <strong>TIME PENALTY</strong>
+
+                <span>
+
+                    Every time you loose,
+                    you will gain some
+                    time penalty.
+
+                </span>
+
+            </div>
+
+            <div class="level">
+
+                <strong>YOUR GOAL</strong>
+
+                <span>
+
+                    Clear all levels.<br>
+                    Save your lives.<br>
+                    Finish fast.<br>
+                    Top the leaderboard.
+
+                </span>
+
+            </div>
+
+            <button class="start-btn">
+                START
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="click-text">
+        CLICK BOOK TO OPEN
+    </div>
+
+</div>
+
+<!-- =========================================
+     LOADER SCREEN
+========================================= -->
+
+<div id="loader-wrapper">
+
+    <video id="bg-video" autoplay muted loop playsinline>
+
+        <source src="PixVerse_V6_Image_Text_360P_Cinematic_3D_anima.mp4" type="video/mp4">
+
+    </video>
+
+    <div class="loading-text" id="loading-text">
+
+        PREPARING GAME PACKAGE LOADER... 0%
+
+    </div>
+
+    <div class="loading-bar-bg">
+
+        <div class="loading-bar-fill" id="loading-fill"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   BOOK OPEN
+========================= */
+
+const book = document.getElementById("book");
+const cover = document.getElementById("cover");
+
+cover.addEventListener("click", ()=>{
+
+    book.classList.toggle("open");
+
+});
+
+/* =========================
+   START GAME FLOW
+========================= */
+
+const startBtn =
+document.querySelector(".start-btn");
+
+startBtn.addEventListener("click", ()=>{
+
+    // HIDE BOOK
+
+    document.querySelector(".book")
+    .style.display = "none";
+
+    // SHOW LOADER
+
+    const loaderWrapper =
+    document.getElementById("loader-wrapper");
+
+    const loadingText =
+    document.getElementById("loading-text");
+
+    const loadingFill =
+    document.getElementById("loading-fill");
+
+    loaderWrapper.style.display = "flex";
+
+    let percent = 0;
+
+    const interval = setInterval(()=>{
+
+        percent++;
+
+        loadingText.innerText =
+        "PREPARING GAME PACKAGE LOADER... "
+        + percent + "%";
+
+        loadingFill.style.width =
+        percent + "%";
+
+        if(percent >= 100){
+
+            clearInterval(interval);
+
+            loadingText.innerText =
+            "ENTERING THE DEPTHS...";
+
+            setTimeout(()=>{
+
+                window.location.href =
+                "game.html";
+
+            },1200);
+        }
+
+    },50);
+
+});
+
+</script>
+
+</body>
+</html>

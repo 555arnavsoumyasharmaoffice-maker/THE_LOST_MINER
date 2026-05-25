@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: url("background.png") no-repeat center center/cover;
+    overflow: hidden;
+}
+
+.overlay {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#livesBox {
+    font-size: 34px;
+    text-shadow: 0 0 15px red;
+}
+
+#title {
+    color: #ff6600;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #ff3300;
+}
+
+/* TIMER UI */
+#timerBox {
+    font-size: 28px;
+    color: cyan;
+    padding: 12px 24px;
+    border: 2px solid cyan;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.55);
+    box-shadow: 0 0 18px cyan;
+    min-width: 150px;
+    text-align: center;
+}
+
+#restartBtn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+    background: #ff4500;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#board {
+    position: absolute;
+    top: 24%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(5, 165px);
+    grid-template-rows: repeat(2, 230px);
+    gap: 32px;
+}
+
+.card {
+    width: 165px;
+    height: 230px;
+    border: 3px solid rgba(255,90,0,0.95);
+    border-radius: 20px;
+    cursor: pointer;
+    overflow: hidden;
+    background: rgba(0,0,0,0.55);
+    box-shadow:
+        0 0 20px rgba(255,80,0,0.8),
+        inset 0 0 28px rgba(255,80,0,0.35);
+    transition: 0.35s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hidden {
+    display: none;
+}
+
+#gameOverPopup,
+#winPopup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 999;
+}
+
+#gameOverPopup {
+    border: 3px solid red;
+}
+
+#winPopup {
+    border: 3px solid lime;
+}
+
+#gameOverPopup h1 {
+    color: red;
+}
+
+#winPopup h1 {
+    color: lime;
+}

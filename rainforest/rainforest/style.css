@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif, Georgia, sans-serif;
+    background: #0d130b;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* ==========================================
+   STAGE 1: RIDDLE COMPONENT STYLES
+========================================== */
+#riddle-stage {
+    width: 100vw;
+    height: 100vh;
+    background: #0d130b url('bg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+}
+
+.top-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: rgba(43, 38, 27, 0.88);
+    border-bottom: 4px solid #5a513b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    z-index: 10;
+}
+
+.lives-panel-container {
+    background: rgba(20, 15, 10, 0.9);
+    border: 2px solid #a63a2b;
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-align: center;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.lives-label {
+    font-size: 11px;
+    color: #ff6b6b;
+    font-weight: 900;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 2px;
+}
+
+#hearts-box {
+    display: flex;
+    gap: 5px;
+    font-size: 16px;
+    filter: drop-shadow(0 0 3px rgba(255,0,0,0.6));
+}
+
+.main-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #ebdcb9;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.timer-container {
+    background: rgba(20, 15, 10, 0.9);
+    border: 2px solid #8c764d;
+    padding: 5px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.sand-clock { font-size: 20px; }
+
+#stopwatch-display {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffd700;
+    font-family: monospace;
+}
+
+.ancient-stone-panel {
+    position: absolute;
+    right: 40px;
+    top: 110px;
+    width: 340px;
+    background: rgba(24, 25, 20, 0.94);
+    border: 5px solid #4a4736;
+    outline: 2px solid #141410;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 5px 5px 25px rgba(0,0,0,0.85);
+    text-align: center;
+    transition: transform 0.1s ease;
+}
+
+.panel-heading {
+    margin: 0 0 15px 0;
+    font-size: 22px;
+    color: #c4b491;
+    letter-spacing: 2px;
+}
+
+.riddle-display-box {
+    background: rgba(10, 10, 8, 0.6);
+    border: 2px dashed #5e5a47;
+    padding: 15px;
+    border-radius: 4px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#riddle-text {
+    margin: 0;
+    font-size: 16px;
+    color: #ebdcb9;
+    line-height: 1.6;
+}
+
+.answer-slots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.slot {
+    width: 28px;
+    height: 33px;
+    border: 2px solid #8c764d;
+    background: rgba(30, 25, 20, 0.8);
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 33px;
+    text-align: center;
+    border-radius: 4px;
+}
+
+.action-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#answer-input {
+    padding: 10px;
+    background: #12130f;
+    border: 2px solid #5e5a47;
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 4px;
+    outline: none;
+}
+
+#submit-btn {
+    background: #423e2f;
+    border: 2px solid #736b51;
+    color: #ebdcb9;
+    padding: 10px;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#submit-btn:hover { background: #59533f; color: #fff; }
+
+#restart-btn {
+    padding: 12px;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    background: #8b0000;
+    border: 2px solid #ff4500;
+    color: #fff;
+    box-shadow: 0 0 12px rgba(255, 69, 0, 0.5);
+}
+
+#feedback {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    height: 40px;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+.panel-shake { animation: shake 0.4s ease-in-out; }
+
+/* ==========================================
+   STAGE 2: ARCHERY COMPONENT STYLES
+========================================== */
+#archery-stage {
+    width: 100vw;
+    height: 100vh;
+}
+
+.game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)), url("background.jpg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.rain {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(transparent 70%, rgba(255,255,255,0.08));
+    background-size: 2px 18px;
+    animation: rain 0.3s linear infinite;
+    opacity: 0.12;
+}
+
+@keyframes rain {
+    from { background-position: 0px 0px; }
+    to { background-position: -120px 350px; }
+}
+
+.title {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    padding-left: 120px;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+    text-shadow: 0 0 10px #ffccff, 0 0 20px purple, 0 0 35px purple;
+}
+
+.scoreBox {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 18px 22px;
+    background: rgba(0,0,0,0.65);
+    border: 2px solid purple;
+    border-radius: 15px;
+    color: white;
+    font-size: 24px;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(128,0,128,0.6);
+}
+
+.arrowBox {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    background: rgba(0,0,0,0.65);
+    padding: 15px 20px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+}
+
+.arrowBox img { width: 60px; height: auto; }
+.arrowBox span { color: white; font-size: 40px; font-weight: bold; }
+
+.archer {
+    position: absolute;
+    left: 20px;
+    bottom: 35px;
+    width: 320px;
+    z-index: 5;
+    animation: breathe 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(0,0,0,0.7));
+    transform-origin: center center;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+/* =============================================================
+   🎯 REPOSITIONING ALL 15 FRUITS EXACTLY ON THE JUNGLE TREE
+============================================================= */
+
+.fruit {
+    position: absolute;
+    width: 40px; /* Chota aur perfect size taaki branch par fit ho */
+    height: auto;
+    cursor: pointer;
+    z-index: 6;
+    animation: float 2.5s ease-in-out infinite; /* Tahni par jhulne ka effect */
+    filter: drop-shadow(0 0 8px #e066ff); /* Purple magical glow jaisa image me h */
+    transition: transform 0.2s;
+}
+
+.fruit:hover {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 15px #ff00ff);
+}
+
+/* --- LEFT SIDE BRANCHES (Bayein taraf ki daaliyan) --- */
+#fruit1  { left: 35%; top: 27%; }
+#fruit2  { left: 42%; top: 28%; }
+#fruit3  { left: 32%; top: 38%; }
+#fruit4  { left: 38%; top: 40%; }
+#fruit5  { left: 45%; top: 43%; }
+
+/* --- CENTER TREE CANOPY (Ped ka beech ka sabse Ghana hissa) --- */
+#fruit6  { left: 53%; top: 22%; }
+#fruit7  { left: 56%; top: 23%; }
+#fruit8  { left: 50%; top: 33%; }
+#fruit9  { left: 55%; top: 34%; }
+#fruit10 { left: 48%; top: 45%; }
+
+/* --- RIGHT SIDE BRANCHES (Daayein taraf ki unchi-neechi daaliyan) --- */
+#fruit11 { left: 63%; top: 29%; }
+#fruit12 { left: 66%; top: 31%; }
+#fruit13 { left: 70%; top: 34%; }
+#fruit14 { left: 78%; top: 35%; }
+#fruit15 { left: 81%; top: 22%; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+
+#message {
+    position: absolute;
+    top: 42%;
+    width: 100%;
+    text-align: center;
+    font-size: 75px;
+    font-weight: bold;
+    color: #00ff99;
+    text-shadow: 0 0 20px #00ff99, 0 0 40px #00ff99;
+    display: none;
+    z-index: 30;
+}
+
+.arrow {
+    position: absolute;
+    width: 110px;
+    height: 6px;
+    background: #d8c3a5;
+    border-radius: 5px;
+    z-index: 20;
+    transform-origin: left center;
+    box-shadow: 0 0 12px white;
+}
+/* ARCHERY LIVES */
+
+.archeryLives{
+    position:absolute;
+    top:110px;
+    left:20px;
+
+    background:rgba(0,0,0,.65);
+    border:2px solid #ff006a;
+    border-radius:15px;
+
+    padding:10px 18px;
+    color:white;
+
+    z-index:10;
+    text-align:center;
+
+    box-shadow:0 0 15px rgba(255,0,255,.5);
+}
+
+#archery-hearts{
+    font-size:22px;
+}
+
+
+/* ARCHERY TIMER */
+
+.archeryTimer{
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    background:rgba(0,0,0,.65);
+    border:2px solid gold;
+
+    padding:15px 20px;
+    border-radius:15px;
+
+    color:gold;
+    font-size:25px;
+
+    z-index:10;
+
+    display:flex;
+    gap:10px;
+}

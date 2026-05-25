@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Dark Tic Tac Toe</title>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="game-container">
+
+        <!-- LIVES UI -->
+        <div class="lives-panel">
+            <div class="lives-title">LIVES</div>
+
+            <div class="hearts">
+                <span class="heart active" id="life1">♡</span>
+                <span class="heart active" id="life2">♡</span>
+                <span class="heart active" id="life3">♡</span>
+            </div>
+        </div>
+
+        <!-- TIMER UI -->
+        <div class="timer-panel">
+            <div class="timer-icon">⌛</div>
+            <div class="timer-text" id="timer">00:00</div>
+        </div>
+
+        <!-- PLAYER -->
+        <div class="player-panel">
+            <h2>MINER (X)</h2>
+            <div class="symbol x">X</div>
+            <div class="score" id="playerScore">0</div>
+        </div>
+
+        <!-- COMPUTER -->
+        <div class="computer-panel">
+            <h2>SOUL (O)</h2>
+            <div class="symbol o">O</div>
+            <div class="score" id="computerScore">0</div>
+        </div>
+
+        <!-- GAME GRID -->
+        <div class="board" id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <!-- STATUS -->
+        <div class="status" id="status">
+            YOUR MOVE
+        </div>
+
+        <!-- RESTART -->
+        <button class="restart-btn" id="restartBtn">
+            RESTART GAME
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

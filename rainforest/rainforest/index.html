@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Quest: Riddle Thunder & Archery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="riddle-stage">
+        <div class="top-header">
+            <div class="lives-panel-container">
+                <span class="lives-label">LIVES</span>
+                <div id="hearts-box">
+                    <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+                </div>
+            </div>
+            
+            <div class="main-title">THE RIDDLE THUNDER</div>
+            
+            <div class="timer-container">
+                <span class="sand-clock">⏳</span>
+                <span id="stopwatch-display">00:00</span>
+            </div>
+        </div>
+
+        <div class="ancient-stone-panel" id="main-game-panel">
+            <h3 class="panel-heading">TRIALS:</h3>
+            
+            <div class="riddle-display-box">
+                <p id="riddle-text">Awakening the forest guardians...</p>
+            </div>
+
+            <div class="answer-slots" id="letter-slots"></div>
+
+            <div class="action-area">
+                <input type="text" id="answer-input" placeholder="Enter answer..." autocomplete="off">
+                <button id="submit-btn" onclick="checkAnswer()">SUBMIT</button>
+                <button id="restart-btn" onclick="restartGame()" style="display: none;">RESTART TRIAL</button>
+            </div>
+
+            <p id="feedback"></p>
+        </div>
+    </div>
+
+    <div id="archery-stage" style="display: none;">
+        <div class="game">
+            <div class="rain"></div>
+
+            <h1 class="title">SHOOT 3 POISONOUS FRUITS</h1>
+
+            <div class="scoreBox">
+                Fruits Shot : <span id="score">0</span>/15
+            </div>
+            <!-- ARCHERY LIVES -->
+          <div class="archeryLives">
+            <span class="lives-label">LIVES</span>
+            <div id="archery-hearts">
+              ❤️❤️❤️
+            </div>
+          </div>
+
+            <!-- ARCHERY TIMER -->
+          <div class="archeryTimer">
+            <span>⏳</span>
+            <span id="archery-time">00:00</span>
+          </div>
+
+            <div class="arrowBox">
+                <img src="arrowicon.png" alt="Arrow Icon">
+                <span id="arrows">5</span>
+            </div>
+
+            <img src="archer.png" class="archer" alt="Archer Fighter">
+
+            <img src="fruit.png" class="fruit" id="fruit1">
+            <img src="fruit.png" class="fruit" id="fruit2">
+            <img src="fruit.png" class="fruit" id="fruit3">
+            <img src="fruit.png" class="fruit" id="fruit4">
+            <img src="fruit.png" class="fruit" id="fruit5">
+            <img src="fruit.png" class="fruit" id="fruit6">
+            <img src="fruit.png" class="fruit" id="fruit7">
+            <img src="fruit.png" class="fruit" id="fruit8">
+            <img src="fruit.png" class="fruit" id="fruit9">
+            <img src="fruit.png" class="fruit" id="fruit10">
+            <img src="fruit.png" class="fruit" id="fruit11">
+            <img src="fruit.png" class="fruit" id="fruit12">
+            <img src="fruit.png" class="fruit" id="fruit13">
+            <img src="fruit.png" class="fruit" id="fruit14">
+            <img src="fruit.png" class="fruit" id="fruit15">
+
+            <div id="message">LEVEL COMPLETED!</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

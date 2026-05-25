@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dungeon Word Game</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MAIN GAME CONTAINER -->
+    <div class="game-container">
+
+        <!-- LIVES -->
+        <div class="lives-box frame">
+
+            <h2>LIVES</h2>
+
+            <div class="hearts">
+                <span id="heart1">❤️</span>
+                <span id="heart2">❤️</span>
+                <span id="heart3">❤️</span>
+            </div>
+
+        </div>
+
+
+        <!-- TIMER -->
+        <div class="timer-box frame">
+
+            <span class="timer-icon">⌛</span>
+            <span id="timer">00:00</span>
+
+        </div>
+
+
+        <!-- WORD BOXES -->
+        <div class="word-section">
+
+            <div id="word-boxes"></div>
+
+            <div id="letter-buttons"></div>
+
+            <button id="submit-btn">SUBMIT</button>
+
+        </div>
+
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
